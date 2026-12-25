@@ -1,0 +1,11 @@
+# Pessoal: nunca vai para o GitHub
+config.json
+dados/
+fotos/*
+!fotos/LEIA-ME.md
+# Gerado
+saida/
+*.wgt
+__pycache__/
+.DS_Store
+.claude/
