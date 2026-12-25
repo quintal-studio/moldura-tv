@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1920, height=1080">
+<title>Moldura</title>
+<link rel="stylesheet" href="moldura.css">
+</head>
+<body>
+<div id="palco">
+  <canvas class="fundo" width="128" height="72"></canvas>
+  <canvas class="fundo" width="128" height="72"></canvas>
+  <div id="veu"></div>
+  <div id="inicio">
+    <h1 id="titulo"></h1>
+    <div id="hora"><span id="r-clima"></span><span id="r-hora"></span></div>
+    <div id="botoes"></div>
+    <div id="abas"></div>
+    <div id="fila"><div class="trilho"></div></div>
+    <div id="doca"><canvas class="vidro" width="123" height="14"></canvas><div class="pecas"></div></div>
+    <div id="todos"><h2></h2><div class="pecas"></div></div>
+  </div>
+  <div id="ajustes" class="folha"><h1></h1><p class="dica"></p><div class="linhas"></div></div>
+  <div id="receber" class="folha"><h1></h1><ol class="dica"></ol><div class="linhas"></div></div>
+  <div id="obra" class="folha"><img alt=""><div class="placa"><h1></h1><p class="sub"></p><p class="sinopse"></p><div class="linhas"></div></div></div>
+  <canvas id="bloqueio" width="1920" height="1080"></canvas>
+  <div id="aviso" role="status"></div>
+</div>
+<script src="$WEBAPIS/webapis/webapis.js"></script>
+<script src="config.js"></script>
+<script src="obras.js"></script>
+<script src="cenas.js"></script>
+<script src="tv.js"></script>
+<script src="fotos.js"></script>
+<script src="titulos.js"></script>
+<script src="moldura.js"></script>
+</body>
+</html>

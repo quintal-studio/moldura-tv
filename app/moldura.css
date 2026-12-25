@@ -1,0 +1,145 @@
+@font-face { font-family: 'Inter'; src: url('fontes/Inter-Light.woff2') format('woff2'); font-weight: 300; }
+@font-face { font-family: 'Inter'; src: url('fontes/Inter-Regular.woff2') format('woff2'); font-weight: 400; }
+@font-face { font-family: 'Inter'; src: url('fontes/Inter-SemiBold.woff2') format('woff2'); font-weight: 600; }
+
+/* Sem grid, sem gap, sem variáveis e sem backdrop-filter: TVs antigas não têm, e nas novas o filtro pesa.
+   O vidro é a própria arte, reduzida a poucos pixels e ampliada. */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 1920px; height: 1080px; overflow: hidden; background: #000; }
+body { font-family: 'Inter', 'SamsungOneUI', Arial, sans-serif; color: #1D1D1F; cursor: default; }
+body.escura { color: #fff; }
+#palco { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; overflow: hidden; background: #DDDDE1;
+  -webkit-transform-origin: 0 0; transform-origin: 0 0; }
+.fundo, #veu, #bloqueio { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+.fundo { opacity: 0; transition: opacity .7s ease; }
+.fundo.visivel { opacity: 1; }
+#veu { background: rgba(232,232,236,.7); }
+.escura #veu { background: rgba(12,12,16,.62); }
+
+#inicio { position: absolute; left: 0; top: 0; width: 1920px; transition: transform .38s cubic-bezier(.2,.7,.2,1), opacity .3s, visibility .3s; }
+.com-folha #inicio { opacity: 0; visibility: hidden; }
+
+#titulo { position: absolute; left: 80px; top: 58px; height: 88px; line-height: 88px; font-size: 74px; font-weight: 600; letter-spacing: -2.5px; white-space: nowrap; }
+#hora { position: absolute; right: 80px; top: 170px; height: 44px; line-height: 44px; font-size: 27px; font-weight: 600; transition: opacity .2s; }
+#hora.some { opacity: 0; }
+#r-clima { font-weight: 400; margin-right: 24px; opacity: .7; }
+
+#botoes { position: absolute; right: 80px; top: 68px; height: 68px; font-size: 0; white-space: nowrap; }
+.botao { display: inline-block; position: relative; width: 68px; height: 68px; margin-left: 20px; border-radius: 34px; background: rgba(255,255,255,.78);
+  box-shadow: 0 4px 14px rgba(0,0,0,.12); transition: transform .2s ease; }
+.botao svg { position: absolute; left: 18px; top: 18px; width: 32px; height: 32px; fill: none; stroke: #1D1D1F; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.botao .nome { position: absolute; right: 0; top: 78px; padding: 0 16px; height: 40px; line-height: 40px; border-radius: 20px; font-size: 22px; font-weight: 600; background: #1D1D1F; color: #fff; opacity: 0; }
+.escura .botao { background: rgba(255,255,255,.2); }
+.escura .botao svg { stroke: #fff; }
+.escura .botao .nome { background: #fff; color: #1D1D1F; }
+.botao.aqui, .escura .botao.aqui { background: #fff; transform: scale(1.14); box-shadow: 0 14px 28px rgba(0,0,0,.26); }
+.escura .botao.aqui svg { stroke: #1D1D1F; }
+.botao.aqui .nome { opacity: 1; }
+
+#abas { position: absolute; left: 80px; top: 166px; height: 52px; font-size: 0; white-space: nowrap; }
+.aba { display: inline-block; height: 52px; line-height: 52px; padding: 0 24px; margin-right: 12px; border-radius: 26px; font-size: 29px; font-weight: 600; opacity: .5; transition: opacity .2s; }
+.aba:first-child { margin-left: -24px; }
+.aba.ativa { opacity: 1; }
+.aba.aqui { background: #1D1D1F; color: #fff; }
+.escura .aba.aqui { background: #fff; color: #1D1D1F; }
+
+/* A galeria: a peça escolhida abre, as outras ficam estreitas. A imagem não muda de tamanho, só a janela. */
+#fila { position: absolute; left: 0; top: 250px; width: 1920px; height: 550px; }
+#fila .trilho { position: absolute; left: 80px; top: 12px; white-space: nowrap; font-size: 0; transition: transform .38s cubic-bezier(.2,.7,.2,1); }
+.cartao { display: inline-block; vertical-align: top; position: relative; width: 320px; margin-right: 40px; transition: width .38s cubic-bezier(.2,.7,.2,1); }
+.cartao.aberto { width: 1040px; }
+.quadro { position: relative; height: 442px; border-radius: 24px; overflow: hidden; background: rgba(120,120,128,.28); box-shadow: 0 6px 18px rgba(0,0,0,.16);
+  transition: transform .24s cubic-bezier(.2,.7,.2,1), box-shadow .24s; }
+.quadro img.arte { position: absolute; left: 50%; top: 50%; width: 1040px; height: 585px; margin: -292px 0 0 -520px; }
+.quadro img.arte.alto { top: 0; margin-top: 0; }
+.cartao.aqui .quadro { transform: scale(1.022); box-shadow: 0 0 0 5px #fff, 0 28px 46px rgba(0,0,0,.36); }
+.cartao h3 { margin-top: 20px; height: 36px; line-height: 36px; font-size: 29px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; }
+.cartao p { height: 32px; line-height: 32px; font-size: 23px; opacity: .66; overflow: hidden; text-overflow: ellipsis; }
+.em-uso { position: absolute; left: 22px; top: 22px; height: 44px; line-height: 44px; padding: 0 20px; border-radius: 22px; font-size: 21px; font-weight: 600; background: rgba(255,255,255,.92); color: #1D1D1F; }
+/* Filmes e séries: o cartaz quando estreito, a imagem larga quando aberto */
+.quadro img.arte, .quadro img.cartaz, .quadro img.eco { object-fit: cover; }
+.com-larga .quadro img.arte { top: 0; margin-top: -30px; }
+.quadro img.cartaz { position: absolute; left: 0; top: 0; width: 320px; height: 442px; object-position: 50% 20%; transition: opacity .3s; }
+.com-larga.aberto .quadro img.cartaz { opacity: 0; }
+.ficha .quadro { background: #1D1D22; color: #fff; }
+.ficha .quadro img.eco { position: absolute; left: 0; top: -500px; width: 1040px; height: 1560px; opacity: 0; transition: opacity .3s; }
+.ficha.aberto .quadro img.eco { opacity: .2; }
+.resumo { position: absolute; left: 370px; top: 0; width: 620px; height: 442px; padding-top: 54px; white-space: normal; opacity: 0; transition: opacity .3s; }
+.ficha.aberto .resumo { opacity: 1; }
+.resumo strong { display: block; max-height: 104px; overflow: hidden; font-size: 42px; line-height: 52px; font-weight: 600; letter-spacing: -1px; }
+.resumo span, .placa .sinopse { display: -webkit-box; -webkit-box-orient: vertical; overflow: hidden; }
+.resumo span { margin-top: 18px; font-size: 24px; line-height: 36px; -webkit-line-clamp: 6; opacity: .85; }
+.selo { position: absolute; right: 22px; bottom: 22px; width: 118px; height: 71px; border-radius: 16px; overflow: hidden; opacity: 0; transition: opacity .3s; box-shadow: 0 4px 14px rgba(0,0,0,.35); }
+.cartao.aberto .selo { opacity: 1; }
+.selo .face { box-shadow: none; -webkit-transform: scale(.562); transform: scale(.562); -webkit-transform-origin: 0 0; transform-origin: 0 0; }
+.cartao .espera { position: absolute; left: 30px; right: 30px; top: 0; line-height: 442px; text-align: center; font-size: 28px; font-weight: 600; opacity: .7; }
+.cartao.recado { width: 1040px; }
+.cartao.largo { width: 410px; }
+.cartao.largo img.logo { position: absolute; left: 50%; top: 50%; width: 270px; height: 150px; margin: -75px 0 0 -135px; }
+.cartao.apagado .quadro { opacity: .62; }
+.cartao .palavra { position: absolute; left: 20px; right: 20px; top: 0; line-height: 442px; font-size: 48px; font-weight: 600; text-align: center; color: #fff; white-space: nowrap; }
+.cartao .mais { position: absolute; left: 50%; top: 50%; width: 110px; height: 110px; margin: -55px 0 0 -55px; border-radius: 55px; line-height: 104px; text-align: center; font-size: 70px; font-weight: 300; background: rgba(255,255,255,.85); color: #1D1D1F; }
+
+/* A dock */
+#doca { position: absolute; left: 40px; top: 836px; width: 1840px; height: 206px; border-radius: 54px; box-shadow: 0 18px 44px rgba(0,0,0,.16); }
+#doca .vidro { position: absolute; left: 0; top: 0; width: 1840px; height: 206px; border-radius: 54px; }
+#doca:after { content: ''; position: absolute; left: 0; top: 0; right: 0; bottom: 0; border-radius: 54px; background: linear-gradient(to bottom, rgba(255,255,255,.62), rgba(255,255,255,.4));
+  box-shadow: inset 0 0 0 2px rgba(255,255,255,.75); }
+.escura #doca:after { background: rgba(44,44,50,.62); box-shadow: inset 0 0 0 2px rgba(255,255,255,.2); }
+#doca .pecas { position: absolute; z-index: 2; left: 41px; top: 40px; width: 1810px; }
+
+.pecas { font-size: 0; }
+.peca { display: inline-block; vertical-align: top; position: relative; width: 210px; height: 126px; margin-right: 48px; transition: transform .24s cubic-bezier(.2,.7,.2,1); }
+.peca:nth-child(7n) { margin-right: 0; }
+.face { position: absolute; left: 0; top: 0; width: 210px; height: 126px; border-radius: 24px; overflow: hidden; background: #2A2A2E; box-shadow: 0 5px 14px rgba(0,0,0,.18); }
+.face:after { content: ''; position: absolute; left: 0; top: 0; right: 0; bottom: 0; border-radius: 24px; opacity: 0; transition: opacity .24s;
+  background: linear-gradient(160deg, rgba(255,255,255,.3) 0, rgba(255,255,255,.05) 42%, rgba(255,255,255,0) 60%); }
+.face img { position: absolute; left: 0; top: 0; right: 0; bottom: 0; margin: auto; max-width: 140px; max-height: 84px; }
+.face img.marca { max-width: none; max-height: none; }
+img.branca { -webkit-filter: brightness(0) invert(1); filter: brightness(0) invert(1); }
+.face .escrita { position: absolute; left: 10px; right: 10px; top: 0; line-height: 126px; text-align: center; font-size: 28px; font-weight: 600; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.peca .nome { position: absolute; left: -30px; right: -30px; top: 142px; height: 30px; line-height: 30px; text-align: center; font-size: 22px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; opacity: 0; transition: opacity .2s; }
+.peca.aqui { z-index: 3; transform: scale(1.18); }
+.peca.aqui .face { box-shadow: 0 22px 36px rgba(0,0,0,.4); }
+.peca.aqui .face:after { opacity: 1; }
+#todos .peca.aqui .nome { opacity: 1; }
+
+#todos { position: absolute; left: 81px; top: 1110px; width: 1810px; padding-bottom: 60px; }
+#todos h2 { font-size: 38px; font-weight: 600; letter-spacing: -.5px; height: 84px; }
+#todos .peca { margin-bottom: 72px; }
+
+/* Folhas */
+.folha { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; opacity: 0; visibility: hidden; overflow: hidden; transition: opacity .3s, visibility .3s; }
+.folha.aberta { opacity: 1; visibility: visible; }
+.folha > h1 { position: absolute; left: 80px; top: 58px; font-size: 74px; font-weight: 600; letter-spacing: -2.5px; }
+.dica { position: absolute; left: 80px; top: 190px; width: 580px; font-size: 27px; line-height: 42px; opacity: .72; }
+ol.dica { padding-left: 34px; }
+ol.dica li { margin-bottom: 22px; }
+.folha > .linhas { position: absolute; left: 800px; top: 74px; width: 1040px; }
+#receber > .linhas { top: 190px; }
+.linha { position: relative; height: 68px; line-height: 68px; margin-bottom: 9px; padding: 0 30px; border-radius: 20px; font-size: 27px; font-weight: 600; background: rgba(255,255,255,.6); transition: transform .2s ease; }
+.escura .linha { background: rgba(255,255,255,.12); }
+.linha .valor { position: absolute; right: 30px; top: 0; max-width: 560px; font-weight: 400; opacity: .7; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.linha.aqui, .escura .linha.aqui { z-index: 3; background: #fff; color: #1D1D1F; transform: scale(1.025); box-shadow: 0 14px 30px rgba(0,0,0,.24); }
+.linha input { position: absolute; right: 12px; top: 8px; width: 600px; height: 52px; padding: 0 20px; border: 0; border-radius: 14px; outline: none; font: 400 27px 'Inter', sans-serif; text-align: right; color: #1D1D1F; background: #E4E4E9; }
+
+/* Uma obra em tela cheia, com a plaquinha */
+#obra { background: #000; }
+#obra > img { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+#obra > img { object-fit: cover; }
+#obra.em-pe > img { left: 1040px; width: 720px; object-fit: contain; }
+.placa { position: absolute; left: 80px; bottom: 80px; width: 640px; padding: 40px; border-radius: 40px; background: rgba(245,245,247,.94); color: #1D1D1F; box-shadow: 0 24px 60px rgba(0,0,0,.4); }
+.placa h1 { font-size: 42px; line-height: 50px; font-weight: 600; letter-spacing: -1px; }
+.placa p { font-size: 26px; line-height: 36px; opacity: .7; }
+.placa .sub { margin: 8px 0 28px; }
+.placa .sinopse { margin: -8px 0 28px; font-size: 24px; -webkit-line-clamp: 7; }
+.placa .sinopse:empty { display: none; }
+.placa .linha, .escura .placa .linha { margin-bottom: 10px; background: rgba(120,120,128,.16); text-align: center; }
+.placa .linha.aqui, .escura .placa .linha.aqui { background: #1D1D1F; color: #fff; }
+
+#bloqueio { opacity: 0; visibility: hidden; transition: opacity .7s ease, visibility 0s .7s; }
+.bloqueada #bloqueio { opacity: 1; visibility: visible; transition: opacity .7s ease; }
+#aviso { position: absolute; left: 510px; width: 900px; top: 50px; padding: 24px 36px; border-radius: 32px; font-size: 26px; line-height: 38px; text-align: center; color: #fff;
+  background: rgba(38,38,42,.96); box-shadow: 0 20px 44px rgba(0,0,0,.4); opacity: 0; transition: opacity .25s; }
+#aviso.visivel { opacity: 1; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
