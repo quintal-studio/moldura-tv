@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Estúdio Moldura</title>
+<link rel="icon" href="icon.png">
+<link rel="stylesheet" href="estudio.css">
+</head>
+<body>
+<header>
+  <h1>Estúdio Moldura</h1>
+  <p id="situacao" role="status"></p>
+</header>
+<main>
+  <section class="obra" aria-label="Prévia">
+    <div class="aparelho"><canvas id="previa" width="1280" height="720" role="img" aria-label="Prévia da tela de bloqueio"></canvas></div>
+    <div class="envio">
+      <button id="enviar" class="principal">Enviar para o Modo Arte</button>
+    </div>
+    <p class="nota">No Modo Arte a imagem é fixa, por isso ela vai sem relógio. No app da TV, a mesma imagem ganha hora, data e clima ao vivo.</p>
+    <p id="recado" role="status" aria-live="polite"></p>
+  </section>
+  <div class="controles">
+    <section>
+      <h2>Obras de arte</h2>
+      <div id="obras" class="galeria"></div>
+      <p class="nota">Obras em domínio público. A versão em 4K vem do site do museu na hora de enviar.</p>
+    </section>
+    <section>
+      <h2>Minhas fotos</h2>
+      <div id="fotos" class="galeria"></div>
+      <div class="lado">
+        <label class="botao" for="foto">Adicionar fotos</label>
+        <input type="file" id="foto" accept="image/*" multiple>
+        <button id="apagar" disabled>Apagar esta foto</button>
+      </div>
+      <button id="levar" class="inteiro">Enviar para o app da TV</button>
+      <div id="codigo" hidden>
+        <p>Na TV, abra <b>Minhas fotos</b>, <b>Adicionar fotos</b> e digite:</p>
+        <strong id="numero"></strong>
+        <p class="nota" id="levadas" role="status"></p>
+      </div>
+    </section>
+    <section>
+      <h2>Filmes e séries</h2>
+      <p class="nota">O painel da TV já funciona sem isto. Com uma chave gratuita do TMDB ele fica completo: em português e com o streaming de cada título.
+        <a href="https://www.themoviedb.org/settings/api" target="_blank" rel="noopener">Pegar a chave</a></p>
+      <label for="chave">Chave da API <span id="tem-chave"></span></label>
+      <div class="lado"><input type="password" id="chave" autocomplete="off" spellcheck="false"><button id="salvar-chave">Salvar</button></div>
+    </section>
+    <section>
+      <h2>Texto</h2>
+      <label for="frase">Frase <span>(opcional)</span></label>
+      <input type="text" id="frase" maxlength="120" autocomplete="off">
+      <label for="posicao">Posição</label>
+      <select id="posicao"><option value="topo">No alto</option><option value="esquerda">Esquerda</option><option value="centro">Centro</option><option value="baixo">Embaixo</option></select>
+    </section>
+    <section>
+      <h2>TV</h2>
+      <label for="ip">Endereço IP da TV</label>
+      <div class="lado"><input type="text" id="ip" inputmode="decimal" placeholder="192.168.0.20" autocomplete="off"><button id="procurar">Procurar</button></div>
+      <button id="conectar">Conectar</button>
+      <p class="nota">Ligue a TV fora do Modo Arte. Ela vai perguntar se permite o Moldura: escolha Permitir.</p>
+    </section>
+    <section>
+      <h2>Sensor de movimento</h2>
+      <p class="nota">A tela aparece quando alguém entra no ambiente e apaga quando não há movimento.</p>
+      <fieldset id="sensor" disabled>
+        <label for="motion_timer">Apagar sem movimento após</label>
+        <select id="motion_timer"></select>
+        <label for="motion_sensitivity">Sensibilidade</label>
+        <select id="motion_sensitivity"></select>
+        <div class="lado"><button id="aplicar">Aplicar na TV</button><button id="arte">Ligar o Modo Arte</button></div>
+      </fieldset>
+      <button id="ler">Ler os ajustes da TV</button>
+    </section>
+  </div>
+</main>
+<script src="obras.js"></script>
+<script src="cenas.js"></script>
+<script src="estudio.js"></script>
+</body>
+</html>
